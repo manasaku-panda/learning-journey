@@ -6,8 +6,9 @@
 
 • What is the difference between copy.copy() and copy.deepcopy() on a list of lists?
 	Shallow copy (copy.copy() or [:]) creates a new outer list but copies references to the inner lists; mutating an inner list affects both. Deep copy recursively duplicates all nested objects.
-`is` vs `==`?
-    `==` compares values; `is` compares identity (same object in memory). Use `is None` for None checks.
+
+• `is` vs `==`?
+        `==` compares values; `is` compares identity (same object in memory). Use `is None` for None checks.
 
 1. What is Dynamic Typing in Python?
     Dynamic typing means you do not need to declare a variable's data type explicitly. Python determines the type automatically at runtime.
