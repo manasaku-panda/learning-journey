@@ -8,12 +8,6 @@
     These are reserved words in python mean these are used while we wrote program and can not be used as an Identifier 
     Ex - and, as, if, else, except, finally, yield, for, from, elif, import.. **False** F must be capital
 
-## Types of Operators
-    An operator is a symbol that performs a certain operation between operands.
-    Arithmetic Operators ( + , - ,*, / , % ,** )
-    Relational / Comparison Operators ( == , != , > , < , >= , <= )
-    Assignment Operators ( = , +=, -= ,*= , /= , %= ,**= )
-    Logical Operators ( not , and , or )
 
 ## Type Casting
     the process of converting a value from one type to another it is also called **type conversion**

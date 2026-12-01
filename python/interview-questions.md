@@ -18,3 +18,23 @@
    * Type Casting - Explicit conversion by programmer and is also called Explicit Conversion
 
 
+7. **What is short-circuit evaluation?**
+   * Python stops evaluating conditions as soon as the final result is known. if first condition is failed it will not check second in **and** case
+  
+8. **Difference Between / and //**
+   * / performs normal division and returns a float, whereas // performs floor division and returns the quotient rounded **down** to the nearest integer.
+  
+9. **What is List Comprehension?**
+    * List comprehension is a concise way to create lists in Python by combining iteration and optional filtering into a single expression.
+    * EX - 
+      * numbers = [1, 2, 3, 4, 5]
+      * squares = [num * num for num in numbers]
+      * print(squares)
+    * Output - [1, 4, 9, 16, 25]
+    * Syntax - [new_value for item in iterable]
+  
+10. **What Happens If a Dictionary Key Is Missing?**
+    * Accessing a missing key using dict[key] raises a KeyError. Using dict.get(key) safely returns None or a specified default value.
+  
+11. **Scenario: If your job dataset grows to one million records, would you still filter everything in Python or move filtering to the database? Why?**
+    * For a dataset containing millions of records, filtering should be performed in the database rather than in Python. Databases are optimized for searching and filtering through indexes and query optimizers, reducing memory usage, network traffic, and execution time.

@@ -30,3 +30,9 @@
 | `prompt()` | `input()` |
 | `Number(value)` | `int(value) / float(value)` |
 | `null` | `None` |
+| `&&` | `and` |
+| `||` | `or` |
+| `!value` | `not value` |
+| `===` | `==` |
+| `includes()` | `in` |
+| `else if` | `elif` |
