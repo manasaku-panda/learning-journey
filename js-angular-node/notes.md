@@ -308,3 +308,338 @@ Reason:
 Node.js executes JavaScript on a single thread.
 
 ---
+
+# JavaScript Scope, Hoisting and Closures
+
+---
+
+## What is Scope?
+
+### Answer
+
+Scope determines where a variable can be accessed in a program.
+
+JavaScript provides:
+- Global Scope
+- Function Scope
+- Block Scope
+
+### Notes
+
+#### Global Scope
+
+Variables declared outside any function or block are globally accessible.
+
+```js
+let name = "Manasa";
+
+function show() {
+  console.log(name);
+}
+```
+
+#### Function Scope
+
+Variables declared inside a function can only be accessed within that function.
+
+```js
+function test() {
+  let age = 25;
+}
+
+console.log(age); // Error
+```
+
+#### Block Scope
+
+Variables declared with `let` and `const` are accessible only inside the block where they are declared.
+
+```js
+if (true) {
+  let a = 10;
+  const b = 20;
+}
+```
+
+Outside the block:
+
+```js
+console.log(a); // Error
+console.log(b); // Error
+```
+
+---
+
+## Difference between var, let and const?
+
+### Answer
+
+| Feature | var | let | const |
+|----------|-----|------|------|
+| Scope | Function Scope | Block Scope | Block Scope |
+| Re-declaration | ✅ Allowed | ❌ Not Allowed | ❌ Not Allowed |
+| Re-assignment | ✅ Allowed | ✅ Allowed | ❌ Not Allowed |
+| Hoisted | ✅ Yes | ✅ Yes | ✅ Yes |
+| TDZ | ❌ No | ✅ Yes | ✅ Yes |
+
+### Notes
+
+#### var
+
+```js
+var name = "Manasa";
+
+var name = "John";
+```
+
+- Function scoped
+- Can be redeclared
+- Hoisted and initialized with `undefined`
+
+#### let
+
+```js
+let count = 1;
+
+count = 2;
+```
+
+- Block scoped
+- Cannot be redeclared in the same scope
+- Can be reassigned
+
+#### const
+
+```js
+const PI = 3.14;
+```
+
+- Block scoped
+- Cannot be redeclared
+- Cannot be reassigned
+
+---
+
+## What is Hoisting?
+
+### Answer
+
+Hoisting is JavaScript's behavior of moving declarations to the top of their scope before execution.
+
+### Notes
+
+#### var Hoisting
+
+```js
+console.log(a);
+
+var a = 10;
+```
+
+Internally:
+
+```js
+var a;
+
+console.log(a);
+
+a = 10;
+```
+
+---
+
+#### Function Hoisting
+
+```js
+sayHello();
+
+function sayHello() {
+  console.log("Hello");
+}
+```
+
+Function declarations are fully hoisted.
+
+---
+
+#### let and const Hoisting
+
+`let` and `const` are hoisted but cannot be accessed before initialization.
+
+Attempting to do so results in a ReferenceError due to the Temporal Dead Zone (TDZ).
+
+---
+
+## What is the Temporal Dead Zone (TDZ)?
+
+### Answer
+
+The Temporal Dead Zone (TDZ) is the time between a variable's hoisting and initialization during which the variable cannot be accessed.
+
+### Notes
+
+```js
+console.log(name);
+
+let name = "Manasa";
+```
+
+Output:
+
+```txt
+ReferenceError
+```
+
+Reason:
+
+```txt
+Variable Hoisted
+      ↓
+Not Initialized
+      ↓
+Access Attempt
+      ↓
+ReferenceError
+```
+
+---
+
+## What is a Closure?
+
+### Answer
+
+A closure is created when an inner function remembers and accesses variables from its outer function even after the outer function has finished executing.
+
+### Notes
+
+```js
+function outer() {
+  let count = 0;
+
+  return function () {
+    count++;
+    console.log(count);
+  };
+}
+
+const increment = outer();
+```
+
+The inner function keeps access to:
+
+```js
+count
+```
+
+even after `outer()` has completed execution.
+
+---
+
+## Where are Closures Used?
+
+### Answer
+
+Closures are commonly used for:
+
+- Data privacy
+- Counters
+- Function factories
+- Callbacks
+- Event handlers
+- Module pattern
+
+### Notes
+
+```js
+function counter() {
+  let count = 0;
+
+  return {
+    increment() {
+      count++;
+      return count;
+    },
+
+    decrement() {
+      count--;
+      return count;
+    }
+  };
+}
+```
+
+The variable `count` remains private.
+
+---
+
+## Scenario: Two asynchronous callbacks use a loop variable. How can incorrect scoping cause unexpected output?
+
+### Answer
+
+Using `var` in a loop creates a single shared variable for all iterations. By the time asynchronous callbacks execute, the loop has completed and every callback accesses the same final value.
+
+### Notes
+
+Problem:
+
+```js
+for (var i = 0; i < 3; i++) {
+  setTimeout(() => {
+    console.log(i);
+  }, 0);
+}
+```
+
+All callbacks share the same `i`.
+
+Solution:
+
+```js
+for (let i = 0; i < 3; i++) {
+  setTimeout(() => {
+    console.log(i);
+  }, 0);
+}
+```
+
+`let` creates a new binding for each iteration.
+
+---
+
+## Most Important Rules
+
+### Scope
+
+```txt
+var   → Function Scope
+let   → Block Scope
+const → Block Scope
+```
+
+### Hoisting
+
+```txt
+var   → Hoisted + initialized as undefined
+
+let   → Hoisted + TDZ
+
+const → Hoisted + TDZ
+```
+
+### Closures
+
+```txt
+Inner Function
+      ↓
+Remembers
+      ↓
+Outer Variables
+```
+
+### Loop + Async
+
+```txt
+var → Shared Variable
+
+let → New Variable Per Iteration
+```

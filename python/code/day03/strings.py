@@ -26,3 +26,7 @@ print("len of mpanda",len(strss))
 stringss = "thisss $ or this how $"
 print(stringss.count('$'))
 
+strs = "THIS IS A STRING"
+
+strrev = strs[::-1]
+print(strrev)
