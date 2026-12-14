@@ -172,3 +172,206 @@ Interview Keyword:
 ```txt
 Microtask Starvation
 ```
+
+## Difference between map() and forEach()?
+
+### Answer
+
+- map() creates and returns a new array.
+- forEach() executes a function for each element but does not return a new array.
+
+### Notes
+
+#### map()
+
+```js
+const nums = [1, 2, 3];
+
+const doubled = nums.map(num => num * 2);
+```
+
+Result:
+
+```js
+[2, 4, 6]
+```
+
+#### forEach()
+
+```js
+nums.forEach(num => {
+  console.log(num);
+});
+```
+
+Returns:
+
+```js
+undefined
+```
+
+Use:
+- map() → Transformation
+- forEach() → Side effects
+
+---
+
+## Difference between filter() and find()?
+
+### Answer
+
+- filter() returns all matching elements.
+- find() returns the first matching element.
+
+### Notes
+
+```js
+const nums = [1, 2, 3, 4, 5];
+```
+
+#### filter()
+
+```js
+nums.filter(num => num > 3);
+```
+
+Result:
+
+```js
+[4, 5]
+```
+
+#### find()
+
+```js
+nums.find(num => num > 3);
+```
+
+Result:
+
+```js
+4
+```
+
+---
+
+## What is the purpose of the initial value in reduce()?
+
+### Answer
+
+The initial value specifies the starting value of the accumulator.
+
+### Notes
+
+```js
+const nums = [1, 2, 3];
+
+nums.reduce((acc, curr) => {
+  return acc + curr;
+}, 0);
+```
+
+Here:
+
+```txt
+acc starts with 0
+```
+
+Without an initial value:
+
+```txt
+First array element becomes acc
+```
+
+---
+
+## Do map() and filter() modify the original array?
+
+### Answer
+
+No.
+
+Both methods return a new array and do not modify the original array.
+
+### Notes
+
+```js
+const nums = [1, 2, 3];
+
+const doubled = nums.map(num => num * 2);
+```
+
+Original:
+
+```js
+[1, 2, 3]
+```
+
+Result:
+
+```js
+[2, 4, 6]
+```
+
+---
+
+## Scenario: You need to process 100,000 records and calculate grouped statistics. How would you choose between these methods, and what performance considerations matter?
+
+### Answer
+
+- Use map() for data transformation.
+- Use filter() for filtering records.
+- Use reduce() for aggregation and grouping.
+- Prefer a single reduce() or loop when performance is critical to avoid creating unnecessary intermediate arrays.
+
+### Notes
+
+Example:
+
+```js
+const stats = records.reduce((acc, item) => {
+  // grouping logic
+  return acc;
+}, {});
+```
+
+Performance Considerations:
+
+- Multiple map/filter chains create intermediate arrays.
+- reduce() can perform multiple operations in one pass.
+- Fewer iterations generally improve performance for large datasets.
+
+---
+
+## Most Important Rules
+
+### Returns
+
+```txt
+map()       → New Array
+forEach()   → undefined
+filter()    → New Array
+find()      → First Match
+reduce()    → Single Value
+```
+
+### Modifies Original Array?
+
+```txt
+map()      → No
+filter()   → No
+find()     → No
+reduce()   → No
+```
+
+### Interview Rule
+
+```txt
+map()    → Transform Data
+
+filter() → Select Data
+
+find()   → Find One Item
+
+reduce() → Aggregate Data
+```

@@ -36,3 +36,9 @@
 | `===` | `==` |
 | `includes()` | `in` |
 | `else if` | `elif` |
+| `arr.push(x)` |	`arr.append(x)` |
+| `arr.splice(i, 0, x)` |	`arr.insert(i, x)` |
+| `arr.splice(i, 1)` |	`arr.pop(i)` |
+| `arr.splice(arr.indexOf(x), 1)` |	`arr.remove(x)` |
+| `arr.slice(0, 2)` |	`arr[0:2]` |
+| `arr.length` |	`len(arr)` |

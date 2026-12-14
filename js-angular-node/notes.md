@@ -643,3 +643,472 @@ var → Shared Variable
 
 let → New Variable Per Iteration
 ```
+
+# JavaScript Array Methods
+
+---
+
+## What is an Array?
+
+### Answer
+
+An array is an ordered collection of values stored in a single variable.
+
+### Notes
+
+```js
+const fruits = ["Apple", "Mango", "Orange"];
+```
+
+Access elements using an index.
+
+```js
+console.log(fruits[0]);
+```
+
+Array indexes start from:
+
+```txt
+0
+```
+
+---
+
+## What is the difference between push() and pop()?
+
+### Answer
+
+- push() adds element(s) to the end of an array.
+- pop() removes the last element from an array.
+
+### Notes
+
+```js
+const arr = [1, 2];
+
+arr.push(3);
+```
+
+Result:
+
+```js
+[1, 2, 3]
+```
+
+```js
+arr.pop();
+```
+
+Result:
+
+```js
+[1, 2]
+```
+
+---
+
+## What is the difference between shift() and unshift()?
+
+### Answer
+
+- unshift() adds element(s) to the beginning of an array.
+- shift() removes the first element from an array.
+
+### Notes
+
+```js
+const arr = [2, 3];
+
+arr.unshift(1);
+```
+
+Result:
+
+```js
+[1, 2, 3]
+```
+
+```js
+arr.shift();
+```
+
+Result:
+
+```js
+[2, 3]
+```
+
+---
+
+## What is the difference between slice() and splice()?
+
+### Answer
+
+- slice() returns a portion of an array without modifying the original array.
+- splice() modifies the original array.
+
+### Notes
+
+#### slice()
+
+```js
+const arr = [1, 2, 3, 4];
+
+const result = arr.slice(1, 3);
+```
+
+Result:
+
+```js
+[2, 3]
+```
+
+Original array remains unchanged.
+
+#### splice()
+
+```js
+const arr = [1, 2, 3, 4];
+
+arr.splice(1, 2);
+```
+
+Result:
+
+```js
+[1, 4]
+```
+
+Original array is modified.
+
+---
+
+## What is map()?
+
+### Answer
+
+map() creates a new array by transforming every element of an existing array.
+
+### Notes
+
+```js
+const nums = [1, 2, 3];
+
+const doubled = nums.map(num => num * 2);
+```
+
+Result:
+
+```js
+[2, 4, 6]
+```
+
+---
+
+## What is filter()?
+
+### Answer
+
+filter() creates a new array containing elements that satisfy a condition.
+
+### Notes
+
+```js
+const nums = [1, 2, 3, 4, 5];
+
+const even = nums.filter(num => num % 2 === 0);
+```
+
+Result:
+
+```js
+[2, 4]
+```
+
+---
+
+## What is find()?
+
+### Answer
+
+find() returns the first element that matches a condition.
+
+### Notes
+
+```js
+const nums = [1, 2, 3, 4];
+
+const result = nums.find(num => num > 2);
+```
+
+Result:
+
+```js
+3
+```
+
+Returns:
+
+```txt
+First matching element
+```
+
+---
+
+## What is findIndex()?
+
+### Answer
+
+findIndex() returns the index of the first matching element.
+
+### Notes
+
+```js
+const nums = [10, 20, 30];
+
+const index = nums.findIndex(num => num === 20);
+```
+
+Result:
+
+```js
+1
+```
+
+---
+
+## What is forEach()?
+
+### Answer
+
+forEach() executes a function for each array element.
+
+### Notes
+
+```js
+const nums = [1, 2, 3];
+
+nums.forEach(num => {
+  console.log(num);
+});
+```
+
+Used for:
+- Logging
+- Updates
+- Side effects
+
+Does not return a new array.
+
+---
+
+## What is reduce()?
+
+### Answer
+
+reduce() combines all array elements into a single value.
+
+### Notes
+
+```js
+const nums = [1, 2, 3, 4];
+
+const sum = nums.reduce((acc, curr) => {
+  return acc + curr;
+}, 0);
+```
+
+Result:
+
+```js
+10
+```
+
+Where:
+
+```txt
+acc  = accumulator
+curr = current value
+```
+
+---
+
+## What is includes()?
+
+### Answer
+
+includes() checks whether an array contains a specified value.
+
+### Notes
+
+```js
+const fruits = ["Apple", "Mango"];
+
+fruits.includes("Apple");
+```
+
+Result:
+
+```js
+true
+```
+
+---
+
+## What is some()?
+
+### Answer
+
+some() returns true if at least one element satisfies a condition.
+
+### Notes
+
+```js
+const nums = [1, 3, 5, 8];
+
+const result = nums.some(num => num % 2 === 0);
+```
+
+Result:
+
+```js
+true
+```
+
+---
+
+## What is every()?
+
+### Answer
+
+every() returns true only if all elements satisfy a condition.
+
+### Notes
+
+```js
+const nums = [2, 4, 6];
+
+const result = nums.every(num => num % 2 === 0);
+```
+
+Result:
+
+```js
+true
+```
+
+---
+
+## What is sort()?
+
+### Answer
+
+sort() sorts array elements.
+
+### Notes
+
+```js
+const nums = [3, 1, 2];
+
+nums.sort();
+```
+
+For numeric sorting:
+
+```js
+nums.sort((a, b) => a - b);
+```
+
+Ascending order.
+
+---
+
+## What is join()?
+
+### Answer
+
+join() converts an array into a string.
+
+### Notes
+
+```js
+const arr = ["Node", "JS"];
+
+const result = arr.join("-");
+```
+
+Result:
+
+```txt
+Node-JS
+```
+
+---
+
+## What is split()?
+
+### Answer
+
+split() converts a string into an array.
+
+### Notes
+
+```js
+const text = "Node-JS";
+
+const result = text.split("-");
+```
+
+Result:
+
+```js
+["Node", "JS"]
+```
+
+---
+
+## Most Important Rules
+
+### Array Modification Methods
+
+```txt
+push()
+pop()
+shift()
+unshift()
+splice()
+sort()
+```
+
+### Non-Modifying Methods
+
+```txt
+slice()
+map()
+filter()
+find()
+findIndex()
+reduce()
+some()
+every()
+includes()
+```
+
+### Returns
+
+```txt
+map()       → New Array
+filter()    → New Array
+find()      → Element
+findIndex() → Index
+reduce()    → Single Value
+forEach()   → undefined
+```
+
+### Interview Rule
+
+```txt
+slice()  → Copy
+
+splice() → Modify
+```

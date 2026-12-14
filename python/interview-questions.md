@@ -658,3 +658,345 @@ re.sub()
 Before storing user input, remove leading and trailing spaces using `strip()`, convert text to lowercase using `lower()`, remove unwanted special characters, validate the format, and then store the normalized value in the database.
 
 ---
+# Python Lists Interview Questions
+
+---
+
+## Q1: Difference Between Indexing and Slicing?
+
+### Indexing
+
+Returns a single element.
+
+```python
+skills[0]
+```
+
+Output:
+
+```python
+Python
+```
+
+### Slicing
+
+Returns multiple elements.
+
+```python
+skills[0:2]
+```
+
+Output:
+
+```python
+['Python', 'Node.js']
+```
+
+### Interview Answer
+
+Indexing returns a single element, whereas slicing returns a portion of the list.
+
+---
+
+## Q2: Difference Between append() and insert()?
+
+### append()
+
+Adds an element at the end.
+
+```python
+skills.append("React")
+```
+
+### insert()
+
+Adds an element at a specific index.
+
+```python
+skills.insert(1, "React")
+```
+
+### Interview Answer
+
+`append()` always adds at the end and is generally O(1), while `insert()` adds at a specified position and may require shifting elements, making it O(n).
+
+---
+
+## Q3: Difference Between remove() and pop()?
+
+### remove()
+
+Removes by value.
+
+```python
+skills.remove("React")
+```
+
+### pop()
+
+Removes by index and returns the element.
+
+```python
+item = skills.pop()
+```
+
+### Interview Answer
+
+`remove()` deletes an element by value, while `pop()` deletes an element by index and returns the removed value.
+
+---
+
+## Q4: What is the Time Complexity of pop() vs pop(0)?
+
+### pop()
+
+```python
+skills.pop()
+```
+
+Time Complexity:
+
+```text
+O(1)
+```
+
+### pop(0)
+
+```python
+skills.pop(0)
+```
+
+Time Complexity:
+
+```text
+O(n)
+```
+
+### Reason
+
+All remaining elements must shift left.
+
+### Interview Answer
+
+`pop()` is O(1), while `pop(0)` is O(n) because elements need to be shifted after removal.
+
+---
+
+## Q1: Difference Between a Python List and Tuple?
+
+### List
+
+Lists are mutable.
+
+```python
+skills = ["Python", "Node.js"]
+
+skills.append("React")
+```
+
+Output:
+
+```python
+['Python', 'Node.js', 'React']
+```
+
+### Tuple
+
+Tuples are immutable.
+
+```python
+skills = ("Python", "Node.js")
+
+skills[0] = "React"
+```
+
+Output:
+
+```python
+TypeError
+```
+
+### Comparison
+
+| List | Tuple |
+|--------|--------|
+| Mutable | Immutable |
+| Uses `[]` | Uses `()` |
+| More memory | Less memory |
+| More flexible | Slightly faster |
+
+### Interview Answer
+
+Lists are mutable collections, while tuples are immutable. Tuples are generally more memory-efficient and suitable for fixed data.
+
+---
+
+## Q2: Difference Between `append()` and `insert()`?
+
+### `append()`
+
+Adds an item at the end.
+
+```python
+skills = ["Python", "Node.js"]
+
+skills.append("React")
+```
+
+Output:
+
+```python
+['Python', 'Node.js', 'React']
+```
+
+### `insert()`
+
+Adds an item at a specific index.
+
+```python
+skills = ["Python", "React"]
+
+skills.insert(1, "Node.js")
+```
+
+Output:
+
+```python
+['Python', 'Node.js', 'React']
+```
+
+### Complexity
+
+```text
+append() -> O(1)
+insert() -> O(n)
+```
+
+### Interview Answer
+
+`append()` adds an item to the end of a list, whereas `insert()` adds an item at a specific position and may require shifting existing elements.
+
+---
+
+## Q3: Difference Between `remove()` and `pop()`?
+
+### `remove()`
+
+Removes by value.
+
+```python
+skills = ["Python", "Node.js", "React"]
+
+skills.remove("Node.js")
+```
+
+Output:
+
+```python
+['Python', 'React']
+```
+
+### `pop()`
+
+Removes by index and returns the removed value.
+
+```python
+skills = ["Python", "Node.js", "React"]
+
+item = skills.pop(1)
+
+print(item)
+```
+
+Output:
+
+```python
+Node.js
+```
+
+### Interview Answer
+
+`remove()` deletes an item by value, while `pop()` deletes an item by index and returns the removed element.
+
+---
+
+## Q4: What Happens When You Access an Invalid List Index?
+
+```python
+skills = ["Python", "Node.js"]
+
+print(skills[5])
+```
+
+Output:
+
+```python
+IndexError: list index out of range
+```
+
+### Safe Approach
+
+```python
+if len(skills) > 5:
+    print(skills[5])
+```
+
+### Interview Answer
+
+Accessing an invalid index raises an `IndexError` because the requested position does not exist in the list.
+
+---
+
+## Q5: Scenario: Your Application Stores Thousands of Tracked Jobs. How Would You Handle Frequent Insertions and Deletions Efficiently?
+
+### Problem
+
+```python
+jobs.insert(0, job)
+jobs.pop(0)
+```
+
+Complexity:
+
+```text
+O(n)
+```
+
+because elements need to shift.
+
+### Better Approach
+
+```python
+from collections import deque
+
+jobs = deque()
+```
+
+### Efficient Operations
+
+```python
+jobs.appendleft(job)
+jobs.popleft()
+```
+
+Complexity:
+
+```text
+O(1)
+```
+
+### Large Scale Systems
+
+For very large datasets:
+
+- PostgreSQL
+- MySQL
+- MongoDB
+
+Use database indexes and filtering instead of keeping everything in memory.
+
+### Interview Answer
+
+For frequent insertions and deletions at the beginning of a collection, I would use `collections.deque` because it provides O(1) operations. For large datasets, I would store the records in a database and rely on indexing for performance.
+
+---
