@@ -1112,3 +1112,126 @@ slice()  → Copy
 
 splice() → Modify
 ```
+
+# JavaScript Set and Map
+
+## What is a Set?
+
+### Answer
+
+A `Set` stores **unique values**. Duplicate values are ignored, and iteration preserves insertion order.
+
+### Notes
+
+```js
+const skills = new Set(["Node.js", "Angular", "Node.js"]);
+console.log([...skills]); // ["Node.js", "Angular"]
+```
+
+Common operations:
+
+- `add(value)` adds a value.
+- `has(value)` checks for a value.
+- `delete(value)` removes a value and returns a boolean.
+- `clear()` removes everything.
+- `size` gives the number of unique values (a property, not a method).
+
+```js
+const ids = new Set([1, 2]);
+ids.add(3);
+console.log(ids.has(2)); // true
+console.log(ids.size);   // 3
+ids.delete(1);
+```
+
+---
+
+## What is a Map?
+
+### Answer
+
+A `Map` stores **key-value pairs**. Each key is unique, keys can be of any type, and iteration preserves insertion order.
+
+### Notes
+
+```js
+const jobs = new Map();
+jobs.set(101, "Backend Developer");
+jobs.set(102, "Frontend Developer");
+console.log(jobs.get(101)); // Backend Developer
+```
+
+Common operations:
+
+- `set(key, value)` adds or updates an entry.
+- `get(key)` retrieves a value, or `undefined` if the key is missing.
+- `has(key)` checks whether a key exists.
+- `delete(key)` removes an entry.
+- `clear()` removes all entries.
+- `size` gives the number of entries.
+
+```js
+for (const [id, title] of jobs) {
+  console.log(id, title);
+}
+```
+
+---
+
+## What is the difference between Set and Map?
+
+### Answer
+
+- `Set` stores unique **values**.
+- `Map` stores **key-value pairs** with unique keys.
+
+### Notes
+
+Use a `Set` for unique skills or visited IDs. Use a `Map` to associate job IDs with job details or group records by company.
+
+---
+
+## What is the difference between Map and Object?
+
+### Answer
+
+A `Map` allows keys of any type and has built-in `size` and convenient iteration. Object property keys are strings or symbols.
+
+### Notes
+
+```js
+const key = { id: 1 };
+const m = new Map();
+m.set(key, "saved");
+console.log(m.get(key)); // saved
+```
+
+---
+
+## Do Sets remove duplicate objects?
+
+### Answer
+
+A `Set` compares objects by **reference**, not by their contents. Two separate objects with the same fields are still distinct values.
+
+### Notes
+
+```js
+const a = { id: 1 };
+const b = { id: 1 };
+console.log(new Set([a, b]).size); // 2
+```
+
+For deduplicating records by `id`, track the ID in a `Set`, rather than inserting whole objects.
+
+---
+
+## Most Important Rules
+
+- `Set` = unique values; `Map` = key-value pairs.
+- Both preserve insertion order during iteration.
+- `size` is a property; arrays use `length`.
+- Object values/keys are compared by reference.
+- A `Map` key can be a number, string, object, or other JavaScript value.
+- Set and Map are often useful for membership checks and grouping; choose based on your data structure.
+

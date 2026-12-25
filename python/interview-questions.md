@@ -1000,3 +1000,157 @@ Use database indexes and filtering instead of keeping everything in memory.
 For frequent insertions and deletions at the beginning of a collection, I would use `collections.deque` because it provides O(1) operations. For large datasets, I would store the records in a database and rely on indexing for performance.
 
 ---
+
+# Python Sets and Tuple Interview Questions
+
+---
+
+## Q1: Difference Between a Python List and Tuple?
+
+### List
+
+```python
+skills = ["Python", "Node.js"]
+```
+
+- Mutable
+- Uses `[]`
+
+### Tuple
+
+```python
+skills = ("Python", "Node.js")
+```
+
+- Immutable
+- Uses `()`
+
+### Interview Answer
+
+Lists are mutable collections, while tuples are immutable. Tuples are generally more memory-efficient and slightly faster.
+
+---
+
+## Q2: Why Are Tuples Faster Than Lists?
+
+### Reason
+
+Lists maintain extra memory for future growth.
+
+Tuples allocate only the required memory because their size cannot change.
+
+### Interview Answer
+
+Tuples are faster because they are immutable and require less memory management than lists.
+
+---
+
+## Q3: What Makes Sets Different From Lists?
+
+### List
+
+```python
+["Python", "Python", "React"]
+```
+
+Duplicates allowed.
+
+### Set
+
+```python
+{"Python", "Python", "React"}
+```
+
+Output:
+
+```python
+{'Python', 'React'}
+```
+
+Duplicates removed.
+
+### Interview Answer
+
+Sets store unique values only, while lists allow duplicates and preserve insertion order.
+
+---
+
+## Q4: Why Is Membership Testing Faster In a Set?
+
+### List
+
+```python
+"Python" in skills
+```
+
+Complexity:
+
+```text
+O(n)
+```
+
+### Set
+
+```python
+"Python" in skills
+```
+
+Complexity:
+
+```text
+O(1)
+```
+
+### Interview Answer
+
+Sets use hash tables internally, allowing average O(1) lookups compared to O(n) for lists.
+
+---
+
+## Q5: Difference Between Union and Intersection?
+
+### Union
+
+Returns all unique elements.
+
+```python
+set1 | set2
+```
+
+### Intersection
+
+Returns common elements.
+
+```python
+set1 & set2
+```
+
+### Interview Answer
+
+Union combines all unique values from both sets, whereas intersection returns only the common values.
+
+---
+
+## Q6: Scenario: How Would You Find Matching Skills Between a Candidate and a Job?
+
+```python
+job_skills = {"Python", "SQL", "Git"}
+
+candidate_skills = {"Python", "React", "Git"}
+
+matching = job_skills & candidate_skills
+
+print(matching)
+```
+
+Output:
+
+```python
+{'Python', 'Git'}
+```
+
+### Interview Answer
+
+I would use set intersection (`&`) to efficiently find common skills between the candidate and job requirements.
+
+---

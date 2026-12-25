@@ -46,3 +46,13 @@ while i < j:
     j -= 1
 
 print(arr)
+
+# Find the element that appears most frequently. If multiple elements have the same maximum frequency, handle the tie consistently.
+
+nums = [4, 5, 4, 2, 5, 4, 5, 3, 2]
+dicts = {}
+for num in nums:
+    dicts[num] = dicts.get(num,0)+1
+max_count = max(dicts.values())
+top_element = [elem for elem,count in dicts.items() if count == max_count]
+print(top_element)

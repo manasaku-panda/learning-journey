@@ -375,3 +375,110 @@ find()   → Find One Item
 
 reduce() → Aggregate Data
 ```
+
+# JavaScript Set and Map
+
+## Q1. What is the difference between Set and Map in JavaScript?
+
+### Answer
+
+- `Set` stores unique values.
+- `Map` stores key-value pairs with unique keys.
+- Both preserve insertion order during iteration.
+
+### Notes
+
+```js
+const ids = new Set([1, 2, 2]); // Unique values: 1, 2
+const jobs = new Map([[1, "Developer"]]); // Key 1 -> Developer
+```
+
+---
+
+## Q2. Can a Map have an object as a key?
+
+### Answer
+
+Yes. A `Map` supports keys of any type, including objects. Object keys are compared by reference.
+
+### Notes
+
+```js
+const user = { id: 1 };
+const map = new Map();
+map.set(user, "Manasa");
+console.log(map.get(user)); // Manasa
+console.log(map.get({ id: 1 })); // undefined (different object)
+```
+
+---
+
+## Q3. What happens when you add the same value twice to a Set?
+
+### Answer
+
+A duplicate value is ignored. The Set contains only one occurrence of that value.
+
+### Notes
+
+```js
+const values = new Set();
+values.add(10);
+values.add(10);
+console.log(values.size); // 1
+```
+
+Two distinct objects with identical properties are not duplicates because objects are compared by reference.
+
+---
+
+## Q4. How is Map different from a normal JavaScript object?
+
+### Answer
+
+- `Map` accepts keys of any type; object property keys are strings or symbols.
+- `Map` has a `size` property and is directly iterable.
+- A normal object is often suitable for records with known property names.
+
+### Notes
+
+```js
+const map = new Map();
+map.set(101, "Job A");
+console.log(map.get(101));
+
+const object = { title: "Job A" };
+console.log(object.title);
+```
+
+---
+
+## Q5. Scenario: Your application processes thousands of job records, and you need to avoid processing duplicate job IDs. How would you implement this efficiently?
+
+### Answer
+
+Use a `Set` to track processed job IDs. Before processing each record, check `has(id)`. Skip IDs already present; otherwise add the ID and process the job. Set membership checks are efficient on average.
+
+### Notes
+
+```js
+const seenIds = new Set();
+
+for (const job of jobs) {
+  if (seenIds.has(job.id)) continue;
+  seenIds.add(job.id);
+  console.log("Processing", job.id);
+}
+```
+
+This deduplicates within one in-memory run. For multiple workers or restarts, use persistent deduplication such as a database unique constraint.
+
+---
+
+## Most Important Rules
+
+- `Set` = unique values.
+- `Map` = key-value pairs.
+- Objects are compared by reference in Sets and as Map keys.
+- Use `Set.has()` to check if an ID was seen.
+- Use `Map.get()` to retrieve a value by key.
