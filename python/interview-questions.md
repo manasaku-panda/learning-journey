@@ -1154,3 +1154,390 @@ Output:
 I would use set intersection (`&`) to efficiently find common skills between the candidate and job requirements.
 
 ---
+
+# Python Dictionary Interview Questions
+
+---
+
+## Q1: What is a Dictionary in Python?
+
+A dictionary stores data as key-value pairs.
+
+```python
+job = {
+    "title": "Python Developer",
+    "salary": 80000
+}
+```
+
+### Interview Answer
+
+A dictionary is a mutable collection of key-value pairs that provides efficient lookup using hashable keys.
+
+---
+
+## Q2: Difference Between a List and Dictionary?
+
+### List
+
+```python
+skills = ["Python", "SQL"]
+```
+
+- Accessed using indexes.
+- Ordered collection.
+- Allows duplicate values.
+
+### Dictionary
+
+```python
+job = {
+    "title": "Python Developer"
+}
+```
+
+- Accessed using keys.
+- Stores key-value pairs.
+- Keys must be unique.
+
+### Interview Answer
+
+Lists store elements accessed by position, whereas dictionaries store values accessed using unique keys.
+
+---
+
+## Q3: Difference Between `dict[key]` and `dict.get(key)`?
+
+### `dict[key]`
+
+```python
+job["salary"]
+```
+
+Raises `KeyError` if the key is missing.
+
+### `dict.get()`
+
+```python
+job.get("salary")
+```
+
+Returns `None` if the key is missing.
+
+### Default Value
+
+```python
+job.get("salary", 0)
+```
+
+Returns `0` if the key is missing.
+
+### Interview Answer
+
+`dict[key]` raises a `KeyError` for missing keys, while `get()` returns a default value without raising an exception.
+
+---
+
+## Q4: Can Dictionary Keys Be Duplicated?
+
+No.
+
+### Example
+
+```python
+job = {
+    "salary": 80000,
+    "salary": 100000
+}
+
+print(job)
+```
+
+Output:
+
+```python
+{'salary': 100000}
+```
+
+### Interview Answer
+
+Dictionary keys must be unique. If the same key appears multiple times, the later value overwrites the earlier value.
+
+---
+
+## Q5: Can We Use a List as a Dictionary Key?
+
+No.
+
+### Invalid Example
+
+```python
+job = {
+    ["Python", "SQL"]: "Backend Developer"
+}
+```
+
+Raises:
+
+```text
+TypeError: unhashable type: 'list'
+```
+
+### Valid Example
+
+```python
+job = {
+    ("Python", "SQL"): "Backend Developer"
+}
+```
+
+### Interview Answer
+
+Dictionary keys must be hashable. Lists are mutable and unhashable, while tuples containing only hashable elements can be used as keys.
+
+---
+
+## Q6: What is a Nested Dictionary?
+
+A dictionary containing another dictionary.
+
+### Example
+
+```python
+job = {
+    "company": {
+        "name": "Google",
+        "location": "Bangalore"
+    }
+}
+```
+
+### Access
+
+```python
+print(job["company"]["name"])
+```
+
+Output:
+
+```text
+Google
+```
+
+### Interview Answer
+
+Nested dictionaries represent hierarchical or structured data and are commonly used when processing JSON-like data.
+
+---
+
+## Q7: How Do You Iterate Through a Dictionary?
+
+### Keys
+
+```python
+for key in job:
+    print(key)
+```
+
+### Values
+
+```python
+for value in job.values():
+    print(value)
+```
+
+### Key-Value Pairs
+
+```python
+for key, value in job.items():
+    print(key, value)
+```
+
+### Interview Answer
+
+We can iterate through dictionary keys directly, values using `values()`, and key-value pairs using `items()`.
+
+---
+
+## Q8: What is the Time Complexity of Dictionary Lookup?
+
+### Example
+
+```python
+job["title"]
+```
+
+Average Time Complexity:
+
+```text
+O(1)
+```
+
+Worst Case:
+
+```text
+O(n)
+```
+
+### Why?
+
+Python dictionaries use hash tables internally.
+
+### Interview Answer
+
+Dictionary lookup is O(1) on average because dictionaries use hash tables, although worst-case performance can be O(n).
+
+---
+
+## Q9: Difference Between `pop()` and `del`?
+
+### `pop()`
+
+```python
+salary = job.pop("salary")
+```
+
+Removes the key and returns its value.
+
+### `del`
+
+```python
+del job["salary"]
+```
+
+Removes the key without returning its value.
+
+### Interview Answer
+
+`pop()` removes a key and returns its associated value, whereas `del` removes the entry without returning the value.
+
+---
+
+## Q10: Scenario: How Would You Find a Job Using Its ID Efficiently?
+
+### List Approach
+
+```python
+jobs = [
+    {"id": 1, "title": "Python Developer"},
+    {"id": 2, "title": "Node.js Developer"}
+]
+
+for job in jobs:
+    if job["id"] == 2:
+        print(job)
+```
+
+Time Complexity:
+
+```text
+O(n)
+```
+
+### Dictionary Approach
+
+```python
+jobs = {
+    1: {"title": "Python Developer"},
+    2: {"title": "Node.js Developer"}
+}
+
+print(jobs.get(2))
+```
+
+Average Lookup Complexity:
+
+```text
+O(1)
+```
+
+### Interview Answer
+
+If frequent lookups by job ID are required, I would store jobs in a dictionary using the job ID as the key. This provides average O(1) lookup instead of searching a list in O(n).
+
+---
+
+# Quick Revision
+
+## Creating Dictionary
+
+```python
+job = {
+    "title": "Python Developer"
+}
+```
+
+## Accessing
+
+```python
+job["title"]
+job.get("title")
+```
+
+## Adding and Updating
+
+```python
+job["salary"] = 80000
+```
+
+## Removing
+
+```python
+job.pop("salary")
+del job["title"]
+```
+
+## Methods
+
+```python
+job.keys()
+job.values()
+job.items()
+job.update()
+job.clear()
+```
+
+## Iteration
+
+```python
+for key, value in job.items():
+    print(key, value)
+```
+
+## Nested Dictionary
+
+```python
+job["company"]["name"]
+```
+
+## Dictionary Comprehension
+
+```python
+{x: x*x for x in range(5)}
+```
+
+## Time Complexity
+
+| Operation | Average Complexity |
+|-----------|-------------------|
+| Lookup | O(1) |
+| Insert | O(1) |
+| Update | O(1) |
+| Delete by key | O(1) |
+| Iteration | O(n) |
+
+---
+
+## Key Interview Points
+
+- Dictionaries store key-value pairs.
+- Keys must be unique and hashable.
+- Dictionaries are mutable.
+- `get()` handles missing keys safely.
+- `items()` returns key-value pairs.
+- Nested dictionaries represent structured data.
+- Dictionary lookups are O(1) on average.
+- Dictionary comprehension creates dictionaries concisely.
+- Dictionaries preserve insertion order in Python 3.7+.
+
+---

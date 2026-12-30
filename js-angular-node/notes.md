@@ -1235,3 +1235,158 @@ For deduplicating records by `id`, track the ID in a `Set`, rather than insertin
 - A `Map` key can be a number, string, object, or other JavaScript value.
 - Set and Map are often useful for membership checks and grouping; choose based on your data structure.
 
+# Request/Response Lifecycle and Express Middleware Chain
+
+## What is the Request/Response Lifecycle?
+
+### Answer
+
+It is the sequence from an HTTP request arriving at a server to the server sending its HTTP response.
+
+### Notes
+
+1. Client sends an HTTP request.
+2. Node.js receives it.
+3. Express runs matching middleware and routes.
+4. Application logic may read data or call services.
+5. A response is sent to the client.
+
+---
+
+## What is Express Middleware?
+
+### Answer
+
+Middleware is a function with access to `req`, `res`, and `next`. It can process the request, modify data, send a response, or pass control onward.
+
+### Notes
+
+```js
+app.use((req, res, next) => {
+  console.log(req.method, req.path);
+  next();
+});
+```
+
+- `req`: incoming request
+- `res`: outgoing response
+- `next()`: continue to the next matching middleware
+
+---
+
+## What happens if next() is not called?
+
+### Answer
+
+If middleware neither sends a response nor calls `next()`, the request remains pending.
+
+### Notes
+
+```js
+app.use((req, res, next) => {
+  console.log('Started');
+  // Missing next() or response
+});
+```
+
+---
+
+## How does the Middleware Chain work?
+
+### Answer
+
+Express runs matching middleware and route handlers in their registration order. `next()` passes control to the next one.
+
+### Notes
+
+```js
+app.use((req, res, next) => {
+  console.log('First');
+  next();
+});
+
+app.use((req, res, next) => {
+  console.log('Second');
+  next();
+});
+
+app.get('/jobs', (req, res) => {
+  res.json({ message: 'Success' });
+});
+```
+
+---
+
+## What are the types of Express Middleware?
+
+### Answer
+
+1. Application-level
+2. Router-level
+3. Built-in
+4. Third-party
+5. Error-handling
+
+### Notes
+
+- `app.use()` registers application middleware.
+- `router.use()` registers router middleware.
+- `express.json()` parses JSON request bodies.
+- Third-party packages can add middleware.
+- Error middleware uses `(err, req, res, next)`.
+
+---
+
+## What is the difference between next() and next(err)?
+
+### Answer
+
+- `next()` passes control to the next matching middleware.
+- `next(err)` passes an error to Express error-handling middleware.
+
+### Notes
+
+```js
+app.get('/jobs', (req, res, next) => {
+  next(new Error('Database unavailable'));
+});
+
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(500).json({ message: 'Internal Server Error' });
+});
+```
+
+In Express 5, rejected Promises returned by route handlers or middleware are automatically forwarded to error handling.
+
+---
+
+## Scenario: What happens if authentication middleware rejects a request?
+
+### Answer
+
+It can send an HTTP 401 response and stop the normal middleware chain. Later route handlers do not execute for that request.
+
+### Notes
+
+```js
+function authenticate(req, res, next) {
+  if (!req.headers.authorization) {
+    return res.status(401).json({ message: 'Unauthorized' });
+  }
+  next();
+}
+```
+
+This only checks for the presence of a header; real authentication must validate credentials or tokens.
+
+---
+
+## Most Important Rules
+
+- Middleware order matters.
+- `next()` continues; `res.send()` and `res.json()` send responses.
+- Do not leave a request without a response or `next()`.
+- Register error-handling middleware after routes.
+- Use authentication and validation middleware before protected route logic.
+
